@@ -9,6 +9,7 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const sitePath = (path: string) => `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}${path.replace(/^\/+/, "")}`;
 ---
 
 <!doctype html>
@@ -18,9 +19,9 @@ const { title, description } = Astro.props;
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{title} | Maru Psychotherapy</title>
         <meta name="description" content={description} />
-        <link rel="icon" type="image/svg+xml" href={site.faviconSvg} />
-        <link rel="shortcut icon" href={site.faviconIco} />
-        <link rel="apple-touch-icon" sizes="180x180" href={site.appleTouchIcon} />
+        <link rel="icon" type="image/svg+xml" href={sitePath(site.faviconSvg)} />
+        <link rel="shortcut icon" href={sitePath(site.faviconIco)} />
+        <link rel="apple-touch-icon" sizes="180x180" href={sitePath(site.appleTouchIcon)} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
@@ -39,12 +40,12 @@ const { title, description } = Astro.props;
     <body>
         <header class="site-header">
             <div class="nav-container">
-                <a href="/" class="site-logo" aria-label="Maru Psychotherapy home">maru</a>
+                <a href={sitePath("/")} class="site-logo" aria-label="Maru Psychotherapy home">maru</a>
                 <nav class="site-nav" aria-label="Main navigation">
-                    <a href="/">Home</a>
-                    <a href="/#about">About</a>
-                    <a href="/#services">Services</a>
-                    <a href="/#consultation">Contact</a>
+                    <a href={sitePath("/")}>Home</a>
+                    <a href={sitePath("/#about")}>About</a>
+                    <a href={sitePath("/#services")}>Services</a>
+                    <a href={sitePath("/#consultation")}>Contact</a>
                 </nav>
             </div>
         </header>
@@ -54,7 +55,7 @@ const { title, description } = Astro.props;
                 <h1>{title}</h1>
                 <hr class="section-divider" />
                 <slot />
-                <p class="legal-back"><a href="/">Back to home</a></p>
+                <p class="legal-back"><a href={sitePath("/")}>Back to home</a></p>
             </div>
         </main>
 
@@ -65,8 +66,8 @@ const { title, description } = Astro.props;
                 <p class="label">{footer.followLabel}</p>
                 <a class="small-text" href={footer.socialUrl} target="_blank" rel="noopener noreferrer">{footer.socialName}</a>
                 <nav class="footer-legal-links" aria-label="Legal notices">
-                    <a class="small-text" href="/good-faith-estimate/">Good Faith Estimate</a>
-                    <a class="small-text" href="/notice-of-privacy-practices/">Notice of Privacy Practices</a>
+                    <a class="small-text" href={sitePath("/good-faith-estimate/")}>Good Faith Estimate</a>
+                    <a class="small-text" href={sitePath("/notice-of-privacy-practices/")}>Notice of Privacy Practices</a>
                 </nav>
                 <p class="xsmall-text">&copy; {new Date().getFullYear()} Maru Psychotherapy LLC. All rights reserved.</p>
             </div>

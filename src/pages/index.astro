@@ -11,6 +11,8 @@ import location from "../content/sections/location.json";
 import faqs from "../content/sections/faqs.json";
 import consultation from "../content/sections/consultation.json";
 import footer from "../content/sections/footer.json";
+
+const sitePath = (path: string) => `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}${path.replace(/^\/+/, "")}`;
 ---
 
 <!doctype html>
@@ -26,12 +28,12 @@ import footer from "../content/sections/footer.json";
         <meta property="og:type" content="website" />
 
         <!-- Editable Favicon Links -->
-        <link rel="icon" type="image/svg+xml" href={`${site.faviconSvg}`} />
-        <link rel="shortcut icon" href={`${site.faviconIco}`} />
+        <link rel="icon" type="image/svg+xml" href={sitePath(site.faviconSvg)} />
+        <link rel="shortcut icon" href={sitePath(site.faviconIco)} />
         <link
             rel="apple-touch-icon"
             sizes="180x180"
-            href={`${site.appleTouchIcon}`}
+            href={sitePath(site.appleTouchIcon)}
         />
 
         <!-- Fonts & Styles -->
@@ -91,7 +93,7 @@ import footer from "../content/sections/footer.json";
             <div class="container">
                 <div class="avatar-container">
                     <div class="avatar-circle">
-                        <img src={about.image} alt={about.title} />
+                        <img src={sitePath(about.image)} alt={about.title} />
                     </div>
                 </div>
                 <h2>{about.title}</h2>
@@ -293,8 +295,8 @@ import footer from "../content/sections/footer.json";
                 </a>
 
                 <nav class="footer-legal-links" aria-label="Legal notices">
-                    <a class="small-text" href="/good-faith-estimate/">Good Faith Estimate</a>
-                    <a class="small-text" href="/notice-of-privacy-practices/">Notice of Privacy Practices</a>
+                    <a class="small-text" href={sitePath("/good-faith-estimate/")}>Good Faith Estimate</a>
+                    <a class="small-text" href={sitePath("/notice-of-privacy-practices/")}>Notice of Privacy Practices</a>
                 </nav>
 
                 <p class="xsmall-text">
