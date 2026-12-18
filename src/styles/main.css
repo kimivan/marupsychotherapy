@@ -514,3 +514,69 @@ footer a {
 footer .xsmall-text {
     color: rgba(255, 255, 255, 0.5);
 }
+
+.footer-legal-links {
+    margin: 2rem 0;
+}
+
+.footer-legal-links a {
+    margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+12. LEGAL NOTICES
+========================================================================== */
+.legal-page {
+    min-height: 65vh;
+    padding: 4rem 0;
+    background-color: var(--bg-body);
+}
+
+.legal-page h1 {
+    margin: 0.75rem 0 1.5rem;
+}
+
+.legal-page .section-divider {
+    margin-inline: 0;
+}
+
+.legal-page p,
+.legal-page li,
+.legal-page address {
+    font-size: var(--font-size-sm);
+    line-height: 1.65;
+}
+
+.legal-page h2 {
+    margin: 2rem 0 0.75rem;
+    font-size: var(--font-size-lg);
+}
+
+.legal-list {
+    list-style: disc;
+    margin: 0 0 1.5rem;
+    padding-left: 1.25rem;
+}
+
+.legal-list li {
+    margin-bottom: 0.75rem;
+}
+
+.privacy-notice .notice-emphasis {
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.privacy-contact {
+    margin: -0.5rem 0 1.5rem;
+}
+
+.legal-back {
+    margin-top: 3rem;
+}
+
+@media (max-width: 36rem) {
+    .legal-page {
+        padding: 3rem 0;
+    }
+}
