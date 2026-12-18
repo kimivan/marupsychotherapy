@@ -69,7 +69,7 @@
 2. BASE LAYOUT & CONTAINERS
 ========================================================================== */
 html {
-    font-size: clamp(100%, 0.84rem + 0.8vw, 125%);
+    font-size: clamp(100%, calc(0.84rem + 0.8vw), 125%);
     background-color: var(--bg-body);
     scroll-behavior: smooth;
 }
